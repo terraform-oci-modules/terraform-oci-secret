@@ -3,17 +3,11 @@
 Terraform module which creates **Vault Secrets** on Oracle Cloud Infrastructure
 (OCI): `oci_vault_secret` resources inside a vault you pass in, as a map.
 
-Designed to be familiar to users of the [terraform-aws-modules/secrets-manager/aws](https://github.com/terraform-aws-modules/terraform-aws-secrets-manager)
-module, mapped to the primitives OCI actually has. AWS Secrets Manager and OCI
-Vault secrets differ: an OCI secret must live in a **vault** and name a **key**
-in that vault, access is IAM policy (there is no resource policy), rotation is
-built in for two target types only, and OCI can generate the value itself. See
-[docs/feature_parity.md](docs/feature_parity.md) for the full mapping and design
-rationale.
-
 The vault and key come from the separate
 [`terraform-oci-vault`](https://github.com/terraform-oci-modules/terraform-oci-vault)
 module.
+
+Available on the [Terraform Registry](https://registry.terraform.io/modules/terraform-oci-modules/secret/oci) and the [OpenTofu Registry](https://search.opentofu.org/module/terraform-oci-modules/secret/oci). The same `source` works with `terraform init` and `tofu init`.
 
 ## Usage
 
@@ -238,14 +232,20 @@ credentials, no real resources, no cost. Secret deletion is always scheduled day
 out with no override, so real apply/destroy tests cannot clean up. See
 [docs/testing.md](docs/testing.md).
 
-## AWS to OCI feature parity
+## Coming from AWS
+
+Designed to be familiar to users of the [terraform-aws-modules/secrets-manager/aws](https://github.com/terraform-aws-modules/terraform-aws-secrets-manager)
+module, mapped to the primitives OCI actually has. AWS Secrets Manager and OCI
+Vault secrets differ: an OCI secret must live in a **vault** and name a **key**
+in that vault, access is IAM policy (there is no resource policy), rotation is
+built in for two target types only, and OCI can generate the value itself.
 
 See [docs/feature_parity.md](docs/feature_parity.md) for the full comparison
 against `terraform-aws-modules/secrets-manager/aws`.
 
 ## Related Projects
 
-### Official Oracle module
+### Other OCI modules
 
 Oracle maintains official Vault building blocks under
 [oracle-terraform-modules](https://github.com/oracle-terraform-modules).
