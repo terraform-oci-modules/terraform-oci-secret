@@ -15,6 +15,8 @@ The vault and key come from the separate
 [`terraform-oci-vault`](https://github.com/terraform-oci-modules/terraform-oci-vault)
 module.
 
+Available on the [Terraform Registry](https://registry.terraform.io/modules/terraform-oci-modules/secret/oci) and the [OpenTofu Registry](https://search.opentofu.org/module/terraform-oci-modules/secret/oci). The same `source` works with `terraform init` and `tofu init`.
+
 ## Usage
 
 ```hcl
